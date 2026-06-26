@@ -1,6 +1,6 @@
-import { Outlet, Link } from "react-router-dom";
-import { TopNav } from "./TopNav";
 import { SakifiLogo } from "@/components/SakifiLogo";
+import { Link, Outlet } from "react-router-dom";
+import { TopNav } from "./TopNav";
 
 // ── Social icon components (SVG) ─────────────────────────────────────────
 function IconInstagram({ className }: { className?: string }) {
@@ -129,18 +129,6 @@ export function KnowledgeLayout() {
               © {new Date().getFullYear()} Sakifi — Sakinah Finance. Semua
               konten bertujuan edukatif.
             </p>
-            <div className="flex sm:hidden items-center gap-3">
-              {SOCIAL_LINKS.map(({ label, href, icon: Icon }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  className="w-8 h-8 rounded-full bg-muted hover:bg-primary/10 hover:text-primary flex items-center justify-center transition-colors text-muted-foreground"
-                >
-                  <Icon className="w-3.5 h-3.5" />
-                </a>
-              ))}
-            </div>
           </div>
         </div>
       </footer>
