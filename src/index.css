@@ -1,0 +1,437 @@
+@import url("https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* === SAKIFI DESIGN SYSTEM === */
+    /* Primary: Deep Emerald Green */
+    --primary: 158 64% 22%;
+    --primary-glow: 158 56% 38%;
+    --primary-foreground: 40 30% 96%;
+
+    /* Background: Warm Parchment */
+    --background: 50 28% 97%;
+    --foreground: 158 25% 12%;
+
+    /* Card: Crisp white with warmth */
+    --card: 0 0% 100%;
+    --card-foreground: 158 25% 12%;
+
+    /* Popover */
+    --popover: 0 0% 100%;
+    --popover-foreground: 158 25% 12%;
+
+    /* Secondary: Slate green */
+    --secondary: 158 20% 90%;
+    --secondary-foreground: 158 35% 18%;
+
+    /* Muted */
+    --muted: 40 15% 92%;
+    --muted-foreground: 158 10% 48%;
+
+    /* Accent: Warm Gold */
+    --accent: 43 74% 52%;
+    --accent-foreground: 43 80% 15%;
+
+    /* Destructive */
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders */
+    --border: 158 15% 85%;
+    --input: 158 15% 88%;
+    --ring: 158 56% 38%;
+
+    --radius: 0.75rem;
+
+    /* === Sidebar tokens === */
+    --sidebar-background: 158 45% 14%;
+    --sidebar-foreground: 40 30% 90%;
+    --sidebar-primary: 43 74% 52%;
+    --sidebar-primary-foreground: 43 80% 12%;
+    --sidebar-accent: 158 35% 22%;
+    --sidebar-accent-foreground: 40 30% 94%;
+    --sidebar-border: 158 35% 20%;
+    --sidebar-ring: 43 74% 52%;
+
+    /* === Custom Sakifi tokens === */
+    --emerald-deep: 158 64% 14%;
+    --emerald-mid: 158 56% 28%;
+    --emerald-light: 158 48% 88%;
+    --gold: 43 74% 52%;
+    --gold-light: 43 74% 88%;
+    --gold-dark: 43 80% 28%;
+    --parchment: 40 35% 94%;
+    --parchment-dark: 40 20% 86%;
+
+    /* Gradients */
+    --gradient-emerald: linear-gradient(
+      135deg,
+      hsl(158 64% 14%),
+      hsl(158 56% 28%)
+    );
+    --gradient-gold: linear-gradient(135deg, hsl(43 74% 40%), hsl(43 74% 58%));
+    --gradient-hero: linear-gradient(
+      135deg,
+      hsl(158 64% 12%) 0%,
+      hsl(158 55% 24%) 50%,
+      hsl(170 50% 28%) 100%
+    );
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100%), hsl(40 18% 97%));
+    --gradient-sidebar: linear-gradient(
+      180deg,
+      hsl(158 45% 14%) 0%,
+      hsl(158 50% 10%) 100%
+    );
+
+    /* Shadows */
+    --shadow-sm:
+      0 1px 3px hsl(158 40% 15% / 0.08), 0 1px 2px hsl(158 40% 15% / 0.06);
+    --shadow-md:
+      0 4px 12px hsl(158 40% 15% / 0.1), 0 2px 6px hsl(158 40% 15% / 0.07);
+    --shadow-lg:
+      0 10px 30px hsl(158 40% 15% / 0.12), 0 4px 12px hsl(158 40% 15% / 0.08);
+    --shadow-glow: 0 0 24px hsl(158 56% 38% / 0.25);
+    --shadow-gold: 0 4px 20px hsl(43 74% 52% / 0.28);
+    --shadow-sacred:
+      0 8px 32px hsl(158 40% 10% / 0.18), 0 0 0 1px hsl(158 25% 85% / 0.5);
+
+    /* Motion */
+    --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-spring: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .dark {
+    --background: 158 30% 6%;
+    --foreground: 40 25% 92%;
+
+    --card: 158 28% 9%;
+    --card-foreground: 40 25% 92%;
+
+    --popover: 158 28% 9%;
+    --popover-foreground: 40 25% 92%;
+
+    --primary: 158 56% 42%;
+    --primary-glow: 158 60% 55%;
+    --primary-foreground: 158 30% 6%;
+
+    --secondary: 158 25% 15%;
+    --secondary-foreground: 40 25% 88%;
+
+    --muted: 158 22% 14%;
+    --muted-foreground: 158 12% 58%;
+
+    --accent: 43 70% 48%;
+    --accent-foreground: 43 80% 10%;
+
+    --destructive: 0 62% 42%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 158 22% 18%;
+    --input: 158 22% 16%;
+    --ring: 158 56% 42%;
+
+    --sidebar-background: 158 35% 5%;
+    --sidebar-foreground: 40 25% 88%;
+    --sidebar-primary: 43 70% 48%;
+    --sidebar-primary-foreground: 43 80% 10%;
+    --sidebar-accent: 158 28% 10%;
+    --sidebar-accent-foreground: 40 25% 88%;
+    --sidebar-border: 158 22% 12%;
+    --sidebar-ring: 43 70% 48%;
+
+    --gradient-hero: linear-gradient(
+      135deg,
+      hsl(158 40% 6%) 0%,
+      hsl(158 35% 12%) 50%,
+      hsl(170 30% 14%) 100%
+    );
+    --shadow-sacred:
+      0 8px 32px hsl(0 0% 0% / 0.4), 0 0 0 1px hsl(158 25% 18% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Plus Jakarta Sans", sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+}
+
+/* === Arabic Typography === */
+.font-arabic {
+  font-family: "Amiri", serif;
+  direction: rtl;
+  line-height: 2.2;
+  letter-spacing: 0.02em;
+}
+
+/* === Islamic Geometric Pattern === */
+.pattern-geometric {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      hsl(158 56% 38% / 0.04) 0px,
+      hsl(158 56% 38% / 0.04) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      hsl(158 56% 38% / 0.04) 0px,
+      hsl(158 56% 38% / 0.04) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+}
+
+.pattern-geometric-dark {
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      hsl(43 74% 52% / 0.05) 0px,
+      hsl(43 74% 52% / 0.05) 1px,
+      transparent 1px,
+      transparent 12px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      hsl(43 74% 52% / 0.05) 0px,
+      hsl(43 74% 52% / 0.05) 1px,
+      transparent 1px,
+      transparent 12px
+    );
+}
+
+/* === Animations === */
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes pulse-glow {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 hsl(158 56% 38% / 0.3);
+  }
+  50% {
+    box-shadow: 0 0 0 8px hsl(158 56% 38% / 0);
+  }
+}
+
+@keyframes accordion-down {
+  from {
+    height: 0;
+  }
+  to {
+    height: var(--radix-accordion-content-height);
+  }
+}
+
+@keyframes accordion-up {
+  from {
+    height: var(--radix-accordion-content-height);
+  }
+  to {
+    height: 0;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.5s cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease both;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+/* Staggered children */
+.stagger-children > *:nth-child(1) {
+  animation-delay: 0ms;
+}
+.stagger-children > *:nth-child(2) {
+  animation-delay: 60ms;
+}
+.stagger-children > *:nth-child(3) {
+  animation-delay: 120ms;
+}
+.stagger-children > *:nth-child(4) {
+  animation-delay: 180ms;
+}
+.stagger-children > *:nth-child(5) {
+  animation-delay: 240ms;
+}
+.stagger-children > *:nth-child(6) {
+  animation-delay: 300ms;
+}
+.stagger-children > *:nth-child(7) {
+  animation-delay: 360ms;
+}
+.stagger-children > *:nth-child(8) {
+  animation-delay: 420ms;
+}
+.stagger-children > *:nth-child(9) {
+  animation-delay: 480ms;
+}
+.stagger-children > *:nth-child(10) {
+  animation-delay: 540ms;
+}
+
+/* Scrollbar hide */
+.scrollbar-none {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/* === Scrollbar === */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(var(--border));
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(var(--muted-foreground) / 0.5);
+}
+
+/* === Custom utility classes === */
+@layer utilities {
+  .text-gradient-emerald {
+    background: var(--gradient-emerald);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .text-gradient-gold {
+    background: var(--gradient-gold);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .bg-gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .bg-gradient-emerald {
+    background: var(--gradient-emerald);
+  }
+
+  .bg-gradient-gold {
+    background: var(--gradient-gold);
+  }
+
+  .shadow-sacred {
+    box-shadow: var(--shadow-sacred);
+  }
+
+  .shadow-glow {
+    box-shadow: var(--shadow-glow);
+  }
+
+  .shadow-gold {
+    box-shadow: var(--shadow-gold);
+  }
+}
+
+/* ── Document preview paper: immutable light/cream theme on screen ── */
+.print-document-content {
+  background-color: #fdfbf4 !important;
+  color: #18181b !important;
+}
+
+/* ── Print styles: isolate only the contract paper sheet ─────────── */
+@media print {
+  body .print-document-content {
+    display: block !important;
+    position: relative !important;
+    width: 100% !important;
+    height: auto !important;
+    background: #fdfbf4 !important;
+    color: #18181b !important;
+    padding: 20mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+  }
+
+  /* Strip scroll constraint from the paper's immediate wrapper */
+  .print-scroll-parent {
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  /* Zero @page margin — forces Chrome/Firefox/Safari to suppress their
+     auto header (date, page title) and footer (URL) entirely */
+  @page {
+    size: portrait;
+    margin: 0 !important;
+  }
+}
