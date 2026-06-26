@@ -29,8 +29,7 @@ export function SakifiLogo({ className, ...props }: SakifiLogoProps) {
         fontWeight="800"
         letterSpacing="-0.05em"
       >
-        Sakifi
-        <tspan className="text-emerald-500">.</tspan>
+        S<tspan className="text-emerald-500 text-3xl">.</tspan>
       </text>
     </svg>
   );
